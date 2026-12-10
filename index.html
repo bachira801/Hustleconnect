@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07172d">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="HustleConnect connects customers with independent freelancers.">
+  <title>HustleConnect — Work. Hire. Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--navy:#07172d;--blue:#087cf0;--teal:#16c7b2;--bg:#f4f7fb;--ink:#14243b;--muted:#65758b;--line:#e1e8f0;--white:#fff;--red:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:rgba(7,23,45,.97);color:white;padding:12px 18px;position:sticky;top:0;z-index:5;box-shadow:0 8px 28px #07172d20;backdrop-filter:blur(14px)}
+    .top{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.7px}.brand img{width:38px;height:38px;border-radius:11px}.brand span{color:#28baff}
+    nav{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:0;border-radius:11px;padding:10px 15px;font:inherit;font-weight:750;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+    nav button{background:transparent;color:#dce9f5}nav button.active,nav button:hover{background:#ffffff20;color:white}
+    .primary{background:var(--blue);color:white}.secondary{background:#e8f0f8;color:var(--navy)}.danger{background:#fff0ef;color:var(--red)}
+    main{max-width:1080px;margin:24px auto;padding:0 16px 48px}.hero{background:radial-gradient(circle at 85% 20%,#0d72c8 0,transparent 34%),linear-gradient(120deg,#07172d,#103c70 65%,#087cf0);color:white;border-radius:22px;padding:34px;margin-bottom:20px;box-shadow:0 18px 42px #092e5c24;overflow:hidden;position:relative}
+    .hero h1{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0 0 10px}.hero p{max-width:650px;color:#e2edf7;margin:0 0 18px}.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 11px;border:1px solid #ffffff35;background:#ffffff12;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:13px}.hero .hero-cta{background:#20bfff;color:#061a33;box-shadow:0 8px 24px #20bfff35}.hero .hero-cta:hover{transform:translateY(-1px)}.promo-art{display:block;width:100%;max-height:460px;object-fit:cover;object-position:center;border-radius:18px;border:1px solid #dbe7f5;margin:0 0 20px;box-shadow:0 12px 30px #0b234014}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 7px 24px #102a4309}
+    h2{font-size:21px;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:13px}
+    label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd6e2;border-radius:9px;background:white;color:var(--ink);font:inherit}
+    textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .hidden{display:none!important}.notice{padding:12px 14px;border-radius:10px;background:#eaf4ff;color:#16436b;margin:12px 0}.error{background:#fff0ef;color:#912018}.success{background:#eaf8f4;color:#11604f}
+    .job{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}.jobtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-tile{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;transition:transform .15s,box-shadow .15s}.category-tile:hover{transform:translateY(-2px);box-shadow:0 9px 22px #102a4310}.category-tile strong{display:block;font-size:14px}.category-tile span{font-size:12px;color:var(--muted)}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.check-option{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);padding:9px;border-radius:9px;font-size:13px;font-weight:500}.check-option input{width:auto;margin:3px 0 0}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#e8f0f8;color:#31516e;font-size:12px;font-weight:700}.price{font-weight:800;color:#11604f;white-space:nowrap}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e8eef5;color:#345}.tabs button.active{background:var(--navy);color:white}
+    footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #bdcbd9;border-radius:12px}
+    @media(max-width:700px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{padding:22px}.row{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><img src="icon.svg" alt="HustleConnect logo"><span style="color:#fff">Hustle<span>Connect</span></span></div>
+    <nav id="nav" class="hidden">
+      <button data-page="home" class="active">Home</button>
+      <button data-page="jobs">Find jobs</button>
+      <button data-page="post">Post a job</button>
+      <button data-page="profile">My profile</button>
+      <button id="logoutBtn">Log out</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="setupNotice" class="notice">
+    <strong>Setup required:</strong> Connect a Supabase project using the instructions in README.md. Until then, sign-in and shared marketplace data are unavailable.
+  </section>
+
+  <section id="authView">
+    <div class="hero">
+      <div class="eyebrow">🌍 Built in Kenya · Open to the world</div>
+      <h1>Turn your skills into opportunities.</h1>
+      <p>Find trusted talent for your next project, or discover work that helps you grow. One community for customers and freelancers.</p>
+      <div class="actions"><a class="btn hero-cta" href="#signupName" style="text-decoration:none;display:inline-block">Join HustleConnect free →</a><span class="small" style="color:#d8eaff;align-self:center">Create an account in minutes</span></div>
+    </div>
+    <img class="promo-art" src="hustleconnect-promo.webp" alt="HustleConnect promotional artwork: Work, Hire, Grow.">
+    <div class="category-grid" style="margin:0 0 20px">
+      <div class="category-tile"><strong>🛡️ Safer work</strong><span>Clear job details and review steps</span></div>
+      <div class="category-tile"><strong>🌐 Global reach</strong><span>Connect across borders</span></div>
+      <div class="category-tile"><strong>🚀 More chances</strong><span>Showcase your skills</span></div>
+      <div class="category-tile"><strong>🤝 One community</strong><span>Hire, work and grow</span></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Create your free account</h2>
+        <form id="signupForm">
+          <label for="signupName">Full name</label><input id="signupName" required maxlength="80" autocomplete="name">
+          <label for="signupEmail">Email address</label><input id="signupEmail" type="email" required autocomplete="email">
+          <label for="signupPassword">Password</label><input id="signupPassword" type="password" minlength="8" required autocomplete="new-password">
+          <label for="signupCountry">Country</label>
+          <select id="signupCountry"><option>Kenya</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>South Africa</option><option>Nigeria</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>Other</option></select>
+          <label for="signupRole">I want to use HustleConnect as</label>
+          <select id="signupRole"><option value="both">Both customer and freelancer</option><option value="customer">Customer</option><option value="freelancer">Freelancer</option></select>
+          <button class="primary" type="submit" style="width:100%;margin-top:16px">Create account</button>
+        </form>
+        <p class="small muted">Registration is free. Email confirmation may be required.</p>
+      </div>
+      <div class="card">
+        <h2>Welcome back</h2>
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label><input id="loginEmail" type="email" required autocomplete="email">
+          <label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password">
+          <button class="secondary" type="submit" style="width:100%;margin-top:16px">Log in</button>
+        </form>
+        <div class="notice small">For this first build, email/password is the starting sign-in method. Google sign-in and phone verification can be added after the core account flow is tested.</div>
+      </div>
+    </div>
+    <div id="authMessage" aria-live="polite"></div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="hero">
+      <div class="eyebrow">Your next opportunity starts here</div>
+      <h1 id="welcomeTitle">Welcome to HustleConnect</h1>
+      <p>Discover opportunities, connect with people and build your next project.</p>
+      <div class="actions"><button class="secondary" data-go="jobs">Browse jobs</button><button class="secondary" data-go="post">Post a job</button></div>
+    </div>
+    <section id="page-home">
+      <div class="grid">
+        <div class="card"><h2>Getting started</h2><p class="muted">Complete your profile so other members can understand what you do and how to contact you through the platform.</p><button class="primary" data-go="profile">Complete profile</button></div>
+        <div class="card"><h2>Marketplace</h2><p class="muted">Customers can post work. Freelancers can browse opportunities and send proposals.</p><button class="secondary" data-go="jobs">Explore open jobs</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>Explore service categories</h2><p class="muted small">Eight starting categories for customers and freelancers.</p><div id="categoryDirectory" class="category-grid"></div></div><div class="card" style="margin-top:16px"><h2>Latest jobs</h2><div id="homeJobs"></div></div>
+    </section>
+    <section id="page-jobs" class="hidden">
+      <div class="card"><h2>Find work</h2><input id="jobSearch" placeholder="Search jobs by title, skill or country"><div id="jobList"></div></div>
+    </section>
+    <section id="page-post" class="hidden">
+      <div class="card">
+        <h2>Post a job</h2>
+        <p class="muted small">Describe the work clearly. Do not include passwords, card details or other sensitive information.</p>
+        <form id="jobForm">
+          <label for="jobTitle">Job title</label><input id="jobTitle" required maxlength="100" placeholder="e.g. Design a business logo">
+          <label for="jobCategory">Service category</label><select id="jobCategory" required></select>
+          <label for="jobDescription">Description and deliverables</label><textarea id="jobDescription" required minlength="20" maxlength="5000" placeholder="Explain what you need, the expected result and deadline..."></textarea>
+          <div class="row"><div><label for="jobBudget">Budget</label><input id="jobBudget" type="number" min="1" step="0.01" required placeholder="e.g. 3000"></div><div><label for="jobCurrency">Currency</label><select id="jobCurrency"><option value="KES">KES</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="AED">AED</option><option value="NGN">NGN</option><option value="ZAR">ZAR</option></select></div></div>
+          <label for="jobCountry">Customer country</label><select id="jobCountry"><option>Kenya</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>South Africa</option><option>Nigeria</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>Other</option></select>
+          <button class="primary" type="submit" style="margin-top:16px">Publish job</button>
+        </form>
+      </div>
+    </section>
+    <section id="page-profile" class="hidden">
+      <div class="card">
+        <h2>My profile</h2>
+        <form id="profileForm">
+          <label for="profileName">Full name</label><input id="profileName" required maxlength="80">
+          <label for="profileUsername">Username</label><input id="profileUsername" maxlength="30" placeholder="e.g. creative_jane">
+          <label for="profileCountry">Country</label><select id="profileCountry"><option>Kenya</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>South Africa</option><option>Nigeria</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>Other</option></select>
+          <label for="profileRole">Account type</label><select id="profileRole"><option value="both">Customer and freelancer</option><option value="customer">Customer</option><option value="freelancer">Freelancer</option></select>
+          <label>Services you offer</label><p class="small muted">Choose every category that matches your skills. You can update this later.</p><div id="profileCategories" class="check-grid"></div><label for="profileSkills">Specific skills (e.g. logo design, CV writing, TikTok editing)</label><input id="profileSkills" maxlength="300" placeholder="Separate skills with commas">
+          <label for="profileBio">About me</label><textarea id="profileBio" maxlength="1000" placeholder="Introduce yourself and the services you offer..."></textarea>
+          <button class="primary" type="submit" style="margin-top:16px">Save profile</button>
+        </form>
+      </div>
+    </section>
+    <div id="appMessage" aria-live="polite"></div>
+  </section>
+</main>
+<footer><strong>HustleConnect</strong> · Work. Hire. Grow.<br>Early build · Payments are not enabled yet. Never send money outside the platform based on a message.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
